@@ -1,0 +1,10 @@
+<xcadey-extension id="nutricion">
+    <permissions>
+        <permission id="LIVE_RIDE"/>
+        <permission id="REMINDERS"/>
+        <permission id="BONUS_ACTIONS"/>
+    </permissions>
+    <bonus-action id="ate" label="+1 Gel" />
+    <bonus-action id="drank" label="+1 Bidón" />
+    <data-field id="panel" label="Nutrición" graphical="true" showHeader="false" inputs="elapsedSeconds" />
+</xcadey-extension>
