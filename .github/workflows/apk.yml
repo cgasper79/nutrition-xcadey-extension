@@ -1,0 +1,28 @@
+name: APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Compilar el SDK de XCADEY
+        run: |
+          git clone --depth 1 --branch v0.1.0-rc.3 https://github.com/XCADEY-Studio/xcadey-sdk
+          cd xcadey-sdk
+          bash gradlew :sdk:publishReleasePublicationToDeveloperBundleRepository
+      - name: Probar y compilar el APK
+        run: |
+          javac -encoding UTF-8 -d /tmp/test src/main/java/com/nutri/xcadey/Fuel.java FuelTest.java
+          java -cp /tmp/test FuelTest
+          bash gradlew assembleDebug -PxcadeySdkRepository="$PWD/xcadey-sdk/sdk/build/developer-maven"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nutricion-apk
+          path: build/outputs/apk/debug/*.apk
+          if-no-files-found: error
